@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کتاب‌های نوجوان | خواندنی</title>
+    <link href="../../static/fonts/font.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../static/css/pages/base.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #6D071A 0%, #8B0F28 100%);
+            border-radius: 1.5rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            color: #FFF7F5;
+            border: 1px solid rgba(255, 247, 245, 0.2);
+            box-shadow: 0 6px 18px rgba(109, 7, 26, 0.3);
+        }
+        
+        .page-header h1 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #FFF7F5;
+        }
+        
+        .page-header h1 i {
+            font-size: 2rem;
+            color: #FFF7F5;
+        }
+        
+        .page-header p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 0.5rem;
+            color: #FFF7F5;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .book-card {
+            background-color: #FFF7F5;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+        }
+        
+        .book-cover {
+            background: linear-gradient(145deg, #f0e4dc, #e6d5cb);
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 3px solid #6D071A;
+            overflow: hidden;
+        }
+        
+        .book-cover i {
+            font-size: 5rem;
+            color: #6D071A;
+            opacity: 0.7;
+        }
+        
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .book-info {
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .book-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2C2C2C;
+            line-height: 1.4;
+            margin-bottom: 0.3rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .book-author {
+            font-size: 0.7rem;
+            color: #8B0F28;
+            opacity: 0.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 600px) {
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+            .book-cover {
+                height: 170px;
+            }
+            .book-cover i {
+                font-size: 3.5rem;
+            }
+            .book-title {
+                font-size: 0.75rem;
+            }
+            .book-author {
+                font-size: 0.6rem;
+            }
+            .page-header h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="side-menu-right" id="sideMenuRight">
+    <div class="side-menu-right-header">
+        <h3>خواندنی</h3>
+        <i class="fas fa-times close-menu-right" id="closeMenuRight"></i>
+    </div>
+    <ul class="side-menu-right-list">
+        <li><a href="../base.html"><i class="fas fa-home"></i> خانه</a></li>
+        <li><a href="#"><i class="fas fa-user-circle"></i> حساب کاربری</a></li>
+        <li><a href="#"><i class="fas fa-heart"></i> علاقه‌مندی‌ها</a></li>
+        <li><a href="#"><i class="fas fa-phone-alt"></i> تماس با ما</a></li>
+        <li><a href="#"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+        <li><a href="#" id="logoutLinkSideRight"><i class="fas fa-sign-out-alt"></i> خروج</a></li>
+    </ul>
+</div>
+<div class="menu-overlay-right" id="menuOverlayRight"></div>
+
+<div class="container">
+    <div class="navbar">
+        <div class="navbar-left">
+            <a href="../base.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>خواندنی</span>
+            </a>
+            <div class="nav-links">
+                <a href="../base.html" class="nav-link">خانه</a>
+                <a href="#" class="nav-link">درباره ما</a>
+                <a href="#" class="nav-link">تماس با ما</a>
+            </div>
+        </div>
+
+        <div class="category-dropdown">
+            <button class="category-btn" id="categoryBtn">
+                <i class="fas fa-layer-group"></i> <span>دسته‌بندی</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="category-menu" id="categoryMenu">
+                <a href="../books/romance.html"><i class="fas fa-heart"></i> عاشقانه</a>
+                <a href="../books/poetry.html"><i class="fas fa-feather-alt"></i> شعر</a>
+                <a href="../books/mystery.html"><i class="fas fa-search"></i> معمایی، جنایی</a>
+                <a href="../books/drama.html"><i class="fas fa-theater-masks"></i> درام</a>
+                <a href="../books/family.html"><i class="fas fa-home"></i> خانوادگی</a>
+                <a href="../books/fantasy.html"><i class="fas fa-mask"></i> فانتزی</a>
+                <a href="../books/books/history.html"><i class="fas fa-history"></i> تاریخی</a>
+                <a href="../books/books/young.html"><i class="fas fa-child"></i> نوجوان</a>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="جستجوی کتاب، نویسنده، ...">
+            <i class="fas fa-search" id="searchIcon"></i>
+        </div>
+
+        <a href="favorites.html" class="favorite-btn" id="favoriteBtn">
+            <i class="fas fa-heart"></i>
+            <span>علاقه‌مندی‌ها</span>
+        </a>
+
+        <div class="header-hamburger" id="headerHamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="profile-circle" id="profileCircle">
+            <i class="far fa-user"></i>
+        </div>
+    </div>
+
+    <div class="mobile-header-bar">
+        <div class="header-hamburger" id="mobileHamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="search-box">
+            <input type="text" id="mobileSearchInput" placeholder="جستجوی کتاب، نویسنده، ...">
+            <i class="fas fa-search" id="mobileSearchIcon"></i>
+        </div>
+    </div>
+
+    <main>
+        <div class="page-header">
+            <h1>
+                <i class="fas fa-child"></i>
+                کتاب‌های نوجوان
+            </h1>
+            <p>ماجراهای هیجان‌انگیز، داستان‌های آموزنده و رمان‌های محبوب برای نوجوانان</p>
+        </div>
+        
+        <div class="books-grid" id="booksGrid"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-book"></i> خواندنی</h4>
+                <p style="font-size:0.75rem; color:#636262; line-height:1.6;">مرجع آنلاین کتاب‌های فارسی، با بیش از ۱۰۰۰۰ جلد کتاب در ژانرهای مختلف.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> لینک‌های مفید</h4>
+                <ul>
+                    <li><a href="../base.html"><i class="fas fa-angle-left"></i> خانه</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> جدیدترین کتاب‌ها</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> پرفروش‌ها</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> پیشنهاد هفته</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-headset"></i> پشتیبانی</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> تماس با ما</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> سوالات متداول</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> قوانین و مقررات</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> حریم خصوصی</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> گزارش مشکل</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-star"></i> محبوب‌ترین کتاب‌ها</h4>
+                <div class="popular-books">
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>صدای آرچر</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>صد سال تنهایی</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>جنایت و مکافات</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>شازده کوچولو</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>بوف کور</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div>خواندنی - تمامی حقوق محفوظ است</div>
+            <div><a href="#">درباره ما</a> | <a href="#">تماس با ما</a> | <a href="#">قوانین</a> | <a href="#">تبلیغات</a></div>
+        </div>
+    </footer>
+</div>
+
+<script src="../../static/js/pages/base.js"></script>
+<script>
+    const youngBooks = [
+        { id: 1, title: "شازده کوچولو", author: "آنتوان دوسنت اگزوپری", translator: "محمد قاضی", year: "۱۳۳۵", publisher: "امیرکبیر", summary: "داستانی فلسفی و فانتزی درباره عشق، تنهایی و مسئولیت‌پذیری. شازده کوچولو از سیاره خود سفر می‌کند و در بیابان با خلبانی آشنا می‌شود و حقیقت زندگی را به او می‌آموزد.", cover: null },
+        { id: 2, title: "هری پاتر و سنگ جادو", author: "جی.کی. رولینگ", translator: "ویدا اسلامیه", year: "۱۳۸۱", publisher: "نشر کتابسرا", summary: "هری پاتر در یازده سالگی متوجه می‌شود که یک جادوگر است و به مدرسه علوم و فنون جادوگری هاگوارتز دعوت می‌شود. او با دوستان جدیدش رون و هرماینی ماجراهایی هیجان‌انگیز را تجربه می‌کند.", cover: null },
+        { id: 3, title: "هری پاتر و تالار اسرار", author: "جی.کی. رولینگ", translator: "ویدا اسلامیه", year: "۱۳۸۲", publisher: "نشر کتابسرا", summary: "هری در سال دوم هاگوارتز با راز تالار اسرار روبرو می‌شود. موجودی مرموز دانش‌آموزان را سنگ می‌کند و هری باید معمای تالار را حل کند.", cover: null },
+        { id: 4, title: "هری پاتر و زندانی آزکابان", author: "جی.کی. رولینگ", translator: "ویدا اسلامیه", year: "۱۳۸۳", publisher: "نشر کتابسرا", summary: "هری با خبر فرار سرسیوس بلک، زندانی خطرناک آزکابان، روبرو می‌شود. او باید حقیقت را درباره گذشته پدر و مادرش کشف کند.", cover: null },
+        { id: 5, title: "کیمیاگر", author: "پائولو کوئیلو", translator: "آرش حجازی", year: "۱۳۷۹", publisher: "نشر کاروان", summary: "داستان سانتیاگو، پسر چوپانی که در جستجوی گنج خود رویاهایش را دنبال می‌کند. سفری پرماجرا و فلسفی که به خواننده یادآوری می‌کند که افسانه شخصی خود را دنبال کند.", cover: null },
+        { id: 6, title: "جودی ابدی", author: "جودی بلوم", translator: "پریسا شمس", year: "۱۳۸۵", publisher: "نشر چشمه", summary: "داستان دختری نوجوان به نام جودی که نامه‌های طنزآمیز و شیرینی به سرپرست خود می‌نویسد.", cover: null },
+        { id: 7, title: "مزرعه حیوانات", author: "جورج اورول", translator: "امیر امیرشاهی", year: "۱۳۴۸", publisher: "نگاه", summary: "حیوانات یک مزرعه علیه انسان‌ها قیام می‌کنند اما به تدریج قدرت در اختیار خوک‌ها قرار می‌گیرد و آرمان‌های انقلاب خیانت می‌شود.", cover: null },
+        { id: 8, title: "بینوایان (خلاصه نوجوانان)", author: "ویکتور هوگو", translator: "محمدحسین محمدی", year: "۱۳۸۸", publisher: "نشر افق", summary: "داستان ژان والژان، زندانی سابق که پس از آزادی زندگی خود را تغییر می‌دهد و به شهرداری مهربان تبدیل می‌شود. روایتی از عشق، فداکاری و عدالت.", cover: null },
+        { id: 9, title: "سه تفنگدار (خلاصه نوجوانان)", author: "الکساندر دوما", translator: "محمدحسین محمدی", year: "۱۳۸۷", publisher: "نشر افق", summary: "دآرتانیان جوان به پاریس می‌آید تا به سه تفنگدار معروف بپیوندد و ماجراهای هیجان‌انگیزی را تجربه کند.", cover: null },
+        { id: 10, title: "الیور تویست (خلاصه نوجوانان)", author: "چارلز دیکنز", translator: "محمدحسین محمدی", year: "۱۳۸۹", publisher: "نشر افق", summary: "داستان پسر یتیمی که از یتیم‌خانه فرار می‌کند و در خیابان‌های لندن با خلافکاران روبرو می‌شود.", cover: null },
+        { id: 11, title: "جزیره مرجانی", author: "رابرت لویی استیونسن", translator: "محمدعلی جعفری", year: "۱۳۷۰", publisher: "نشر مدرسه", summary: "ماجرای دو نوجوان که در جزیره‌ای مرجانی سرگردان می‌شوند و با طبیعت وحشی دست و پنجه نرم می‌کنند.", cover: null },
+        { id: 12, title: "بیست هزار فرسنگ زیر دریا", author: "ژول ورن", translator: "رضا علیزاده", year: "۱۳۷۰", publisher: "نشر مدرسه", summary: "ماجرای سفر زیردریایی ناتیلوس به فرماندهی ناخدا نمو و موجودات عجیب اعماق دریا.", cover: null },
+        { id: 13, title: "دور دنیا در هشتاد روز", author: "ژول ورن", translator: "فرزانه کریمی", year: "۱۳۷۲", publisher: "نشر محراب", summary: "فیلیس فاگ برای شرط‌بندی سفری پرماجرا به دور دنیا را با وسایل نقلیه مختلف آغاز می‌کند.", cover: null },
+        { id: 14, title: "آرزوهای بزرگ", author: "چارلز دیکنز", translator: "محمود گودرزی", year: "۱۳۸۵", publisher: "نشر افق", summary: "داستان پسر فقیری به نام پیپ که به طور ناگهانی ثروتمند می‌شود و آرزوهای بزرگش را دنبال می‌کند.", cover: null },
+        { id: 15, title: "جنگل کتاب", author: "مرجان کشاورزی", translator: "-", year: "۱۳۹۰", publisher: "نشر افق", summary: "داستان دختری که وارد دنیایی از کتاب‌ها می‌شود و با شخصیت‌های داستانی روبرو می‌گردد.", cover: null },
+        { id: 16, title: "قصه‌های خوب برای بچه‌های خوب", author: "مهدی آذریزدی", translator: "-", year: "۱۳۳۵", publisher: "نگاه", summary: "مجموعه‌ای از قصه‌های کهن فارسی به زبان ساده و روان برای کودکان و نوجوانان.", cover: null },
+        { id: 17, title: "بچه‌های نخل", author: "نسیم خاکسار", translator: "-", year: "۱۳۸۸", publisher: "نشر قطره", summary: "داستان نوجوانانی در جنوب ایران که با مشکلات اجتماعی و خانوادگی دست و پنجه نرم می‌کنند.", cover: null },
+        { id: 18, title: "افسانه پایان", author: "مرجان کشاورزی", translator: "-", year: "۱۳۹۲", publisher: "نشر افق", summary: "داستانی فانتزی و ماجراجویانه برای نوجوانان درباره جستجوی حقیقت.", cover: null },
+        { id: 19, title: "باغ کیانوش", author: "احمد دهقان", translator: "-", year: "۱۳۸۶", publisher: "سوره مهر", summary: "روایتی از نوجوانی در دوران دفاع مقدس، پر از عشق، دوستی و ایثار.", cover: null },
+        { id: 20, title: "شب بخیر فرمانده", author: "حمیدرضا شاه‌آبادی", translator: "-", year: "۱۳۸۴", publisher: "نشر افق", summary: "داستانی تکان‌دهنده از کودکی در جنگ، روایت عشق و انتظار.", cover: null }
+    ];
+
+    function renderBooks() {
+        const grid = document.getElementById('booksGrid');
+        if (!grid) return;
+    
+        grid.innerHTML = '';
+        youngBooks.forEach(book => {
+            const card = document.createElement('div');
+            card.className = 'book-card';
+            card.setAttribute('data-id', book.id);
+            card.addEventListener('click', () => {
+                localStorage.setItem('selectedBook', JSON.stringify(book));
+                window.location.href = 'book-detail.html';
+            });
+        
+            card.innerHTML = `
+                <div class="book-cover">
+                    ${book.cover ? 
+                        `<img src="${book.cover}" alt="${book.title}" style="width:100%; height:100%; object-fit:cover;">` : 
+                        `<i class="fas fa-child"></i>`
+                    }
+                </div>
+                <div class="book-info">
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">${book.author}</div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+    
+    renderBooks();
+
+    function handleSearch(inputElement) {
+        const query = inputElement.value.trim();
+        if (query) {
+            window.location.href = 'search.html?q=' + encodeURIComponent(query);
+        }
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const searchIcon = document.getElementById('searchIcon');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+    const mobileSearchIcon = document.getElementById('mobileSearchIcon');
+
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleSearch(searchInput);
+        });
+    }
+    if (searchIcon) {
+        searchIcon.addEventListener('click', function() {
+            if (searchInput) handleSearch(searchInput);
+        });
+    }
+    if (mobileSearchInput) {
+        mobileSearchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleSearch(mobileSearchInput);
+        });
+    }
+    if (mobileSearchIcon) {
+        mobileSearchIcon.addEventListener('click', function() {
+            if (mobileSearchInput) handleSearch(mobileSearchInput);
+        });
+    }
+</script>
+</body>
+</html>

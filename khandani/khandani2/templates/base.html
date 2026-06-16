@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خواندنی</title>
+    <link href="../static/fonts/font.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/pages/base.css">
+</head>
+<body>
+
+<div class="side-menu-right" id="sideMenuRight">
+    <div class="side-menu-right-header">
+        <h3>خواندنی</h3>
+        <i class="fas fa-times close-menu-right" id="closeMenuRight"></i>
+    </div>
+    <ul class="side-menu-right-list">
+        <li><a href="../templates/base.html"><i class="fas fa-home"></i> خانه</a></li>
+        <li><a href="#"><i class="fas fa-user-circle"></i> حساب کاربری</a></li>
+        <li><a href="#"><i class="fas fa-heart"></i> علاقه‌مندی‌ها</a></li>
+        <li><a href="#"><i class="fas fa-phone-alt"></i> تماس با ما</a></li>
+        <li><a href="#"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+        <li><a href="#" id="logoutLinkSideRight"><i class="fas fa-sign-out-alt"></i> خروج</a></li>
+    </ul>
+</div>
+<div class="menu-overlay-right" id="menuOverlayRight"></div>
+
+<div class="container">
+    <div class="navbar">
+        <div class="navbar-left">
+            <a href="../templates/base.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>خواندنی</span>
+            </a>
+            <div class="nav-links">
+                <a href="../templates/base.html" class="nav-link">خانه</a>
+                <a href="#" class="nav-link">درباره ما</a>
+                <a href="#" class="nav-link">تماس با ما</a>
+            </div>
+        </div>
+
+        <div class="category-dropdown">
+            <button class="category-btn" id="categoryBtn">
+                <i class="fas fa-layer-group"></i> <span>دسته‌بندی</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="category-menu" id="categoryMenu">
+                <a href="../templates/books/romance.html"><i class="fas fa-heart"></i> عاشقانه</a>
+                <a href="../templates/books/poetry.html"><i class="fas fa-feather-alt"></i> شعر</a>
+                <a href="../templates/books/mystery.html"><i class="fas fa-search"></i> معمایی، جنایی</a>
+                <a href="../templates/books/drama.html"><i class="fas fa-theater-masks"></i> درام</a>
+                <a href="../templates/books/family.html"><i class="fas fa-home"></i> خانوادگی</a>
+                <a href="../templates/books/fantasy.html"><i class="fas fa-mask"></i> فانتزی</a>
+                <a href="../templates/books/history.html"><i class="fas fa-history"></i> تاریخی</a>
+                <a href="../templates/books/young.html"><i class="fas fa-child"></i> نوجوان</a>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="جستجوی کتاب، نویسنده، ...">
+            <i class="fas fa-search" id="searchIcon"></i>
+        </div>
+
+        <a href="favorites.html" class="favorite-btn" id="favoriteBtn">
+            <i class="fas fa-heart"></i>
+            <span>علاقه‌مندی‌ها</span>
+        </a>
+
+        <div class="header-hamburger" id="headerHamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="profile-circle" id="profileCircle">
+            <i class="far fa-user"></i>
+        </div>
+    </div>
+
+    <div class="mobile-header-bar">
+        <div class="header-hamburger" id="mobileHamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="search-box">
+            <input type="text" id="mobileSearchInput" placeholder="جستجوی کتاب، نویسنده، ...">
+            <i class="fas fa-search" id="mobileSearchIcon"></i>
+        </div>
+    </div>
+
+    <main>
+        <div style="height: 400px; display: flex; align-items: center; justify-content: center;">
+            <h2 style="color: #FFF7F5; background-color: #6D071A; padding: 2rem; border-radius: 2rem;">به خواندنی خوش آمدید</h2>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-book"></i> خواندنی</h4>
+                <p style="font-size:0.75rem; color:#636262; line-height:1.6;">مرجع آنلاین کتاب‌های فارسی، با بیش از ۱۰۰۰۰ جلد کتاب در ژانرهای مختلف.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> لینک‌های مفید</h4>
+                <ul>
+                    <li><a href="../templates/base.html"><i class="fas fa-angle-left"></i> خانه</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> جدیدترین کتاب‌ها</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> پرفروش‌ها</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> پیشنهاد هفته</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-headset"></i> پشتیبانی</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> تماس با ما</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> سوالات متداول</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> قوانین و مقررات</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> حریم خصوصی</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> گزارش مشکل</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-star"></i> محبوب‌ترین کتاب‌ها</h4>
+                <div class="popular-books">
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>صدای آرچر</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>صد سال تنهایی</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>جنایت و مکافات</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>شازده کوچولو</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>بوف کور</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div>خواندنی - تمامی حقوق محفوظ است</div>
+            <div><a href="#">درباره ما</a> | <a href="#">تماس با ما</a> | <a href="#">قوانین</a> | <a href="#">تبلیغات</a></div>
+        </div>
+    </footer>
+</div>
+
+<script src="../static/js/pages/base.js"></script>
+<script>
+    function handleSearch(inputElement) {
+        const query = inputElement.value.trim();
+        if (query) {
+            window.location.href = '../templates/books/search.html?q=' + encodeURIComponent(query);
+        }
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const searchIcon = document.getElementById('searchIcon');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+    const mobileSearchIcon = document.getElementById('mobileSearchIcon');
+
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleSearch(searchInput);
+        });
+    }
+    if (searchIcon) {
+        searchIcon.addEventListener('click', function() {
+            if (searchInput) handleSearch(searchInput);
+        });
+    }
+    if (mobileSearchInput) {
+        mobileSearchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleSearch(mobileSearchInput);
+        });
+    }
+    if (mobileSearchIcon) {
+        mobileSearchIcon.addEventListener('click', function() {
+            if (mobileSearchInput) handleSearch(mobileSearchInput);
+        });
+    }
+</script>
+</body>
+</html>

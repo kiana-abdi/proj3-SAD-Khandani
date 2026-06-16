@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کتاب‌های عاشقانه | خواندنی</title>
+    <link href="../../static/fonts/font.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../static/css/pages/base.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #6D071A 0%, #8B0F28 100%);
+            border-radius: 1.5rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            color: #FFF7F5;
+            border: 1px solid rgba(255, 247, 245, 0.2);
+            box-shadow: 0 6px 18px rgba(109, 7, 26, 0.3);
+        }
+        
+        .page-header h1 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #FFF7F5;
+        }
+        
+        .page-header h1 i {
+            font-size: 2rem;
+            color: #FFF7F5;
+        }
+        
+        .page-header p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 0.5rem;
+            color: #FFF7F5;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .book-card {
+            background-color: #FFF7F5;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+        }
+        
+        .book-cover {
+            background: linear-gradient(145deg, #f0e4dc, #e6d5cb);
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 3px solid #6D071A;
+            overflow: hidden;
+        }
+        
+        .book-cover i {
+            font-size: 5rem;
+            color: #6D071A;
+            opacity: 0.7;
+        }
+        
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .book-info {
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .book-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2C2C2C;
+            line-height: 1.4;
+            margin-bottom: 0.3rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .book-author {
+            font-size: 0.7rem;
+            color: #8B0F28;
+            opacity: 0.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 600px) {
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+            .book-cover {
+                height: 170px;
+            }
+            .book-cover i {
+                font-size: 3.5rem;
+            }
+            .book-title {
+                font-size: 0.75rem;
+            }
+            .book-author {
+                font-size: 0.6rem;
+            }
+            .page-header h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="side-menu-right" id="sideMenuRight">
+    <div class="side-menu-right-header">
+        <h3>خواندنی</h3>
+        <i class="fas fa-times close-menu-right" id="closeMenuRight"></i>
+    </div>
+    <ul class="side-menu-right-list">
+        <li><a href="../base.html"><i class="fas fa-home"></i> خانه</a></li>
+        <li><a href="#"><i class="fas fa-user-circle"></i> حساب کاربری</a></li>
+        <li><a href="#"><i class="fas fa-heart"></i> علاقه‌مندی‌ها</a></li>
+        <li><a href="#"><i class="fas fa-phone-alt"></i> تماس با ما</a></li>
+        <li><a href="#"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+        <li><a href="#" id="logoutLinkSideRight"><i class="fas fa-sign-out-alt"></i> خروج</a></li>
+    </ul>
+</div>
+<div class="menu-overlay-right" id="menuOverlayRight"></div>
+
+<div class="container">
+    <div class="navbar">
+        <div class="navbar-left">
+            <a href="../base.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>خواندنی</span>
+            </a>
+            <div class="nav-links">
+                <a href="../base.html" class="nav-link">خانه</a>
+                <a href="#" class="nav-link">درباره ما</a>
+                <a href="#" class="nav-link">تماس با ما</a>
+            </div>
+        </div>
+
+        <div class="category-dropdown">
+            <button class="category-btn" id="categoryBtn">
+                <i class="fas fa-layer-group"></i> <span>دسته‌بندی</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="category-menu" id="categoryMenu">
+                <a href="../books/romance.html"><i class="fas fa-heart"></i> عاشقانه</a>
+                <a href="../books/poetry.html"><i class="fas fa-feather-alt"></i> شعر</a>
+                <a href="../books/mystery.html"><i class="fas fa-search"></i> معمایی، جنایی</a>
+                <a href="../books/drama.html"><i class="fas fa-theater-masks"></i> درام</a>
+                <a href="../books/family.html"><i class="fas fa-home"></i> خانوادگی</a>
+                <a href="../books/fantasy.html"><i class="fas fa-mask"></i> فانتزی</a>
+                <a href="../books/books/history.html"><i class="fas fa-history"></i> تاریخی</a>
+                <a href="../books/books/young.html"><i class="fas fa-child"></i> نوجوان</a>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="جستجوی کتاب، نویسنده، ...">
+            <i class="fas fa-search"></i>
+        </div>
+
+        <a href="favorites.html" class="favorite-btn" id="favoriteBtn">
+            <i class="fas fa-heart"></i>
+            <span>علاقه‌مندی‌ها</span>
+        </a>
+
+        <div class="header-hamburger" id="headerHamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="profile-circle" id="profileCircle">
+            <i class="far fa-user"></i>
+        </div>
+    </div>
+
+    <div class="mobile-header-bar">
+        <div class="header-hamburger" id="mobileHamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="search-box">
+            <input type="text"  placeholder="جستجوی کتاب، نویسنده، ...">
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+
+    <main>
+        <div class="page-header">
+            <h1>
+                <i class="fas fa-heart"></i>
+                کتاب‌های عاشقانه
+            </h1>
+            <p>بهترین داستان‌های عاشقانه ادبیات ایران و جهان</p>
+        </div>
+        
+        <div class="books-grid" id="booksGrid"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-book"></i> خواندنی</h4>
+                <p style="font-size:0.75rem; color:#636262; line-height:1.6;">مرجع آنلاین کتاب‌های فارسی، با بیش از ۱۰۰۰۰ جلد کتاب در ژانرهای مختلف.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> لینک‌های مفید</h4>
+                <ul>
+                    <li><a href="../base.html"><i class="fas fa-angle-left"></i> خانه</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> جدیدترین کتاب‌ها</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> پرفروش‌ها</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> پیشنهاد هفته</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-headset"></i> پشتیبانی</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> تماس با ما</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> سوالات متداول</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> قوانین و مقررات</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> حریم خصوصی</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> گزارش مشکل</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-star"></i> محبوب‌ترین کتاب‌ها</h4>
+                <div class="popular-books">
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>صدای آرچر</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>صد سال تنهایی</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>جنایت و مکافات</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>شازده کوچولو</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>بوف کور</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div>خواندنی - تمامی حقوق محفوظ است</div>
+            <div><a href="#">درباره ما</a> | <a href="#">تماس با ما</a> | <a href="#">قوانین</a> | <a href="#">تبلیغات</a></div>
+        </div>
+    </footer>
+</div>
+
+<script src="../../static/js/pages/base.js"></script>
+<script>
+    const romanceBooks = [
+        { id: 1, title: "چشم‌هایش", author: "بزرگ علوی", translator: "-", year: "۱۳۳۱", publisher: "نگاه", summary: "داستان عاشقانه و سیاسی معاصر، از مشهورترین رمان‌های فارسی." },
+        { id: 2, title: "سمفونی مردگان", author: "عباس معروفی", translator: "-", year: "۱۳۶۸", publisher: "ققنوس", summary: "روایتی از عشق، مرگ و جنون در خانواده‌ای تبریزی." },
+        { id: 3, title: "بامداد خمار", author: "فتانه حاج‌سیدجوادی", translator: "-", year: "۱۳۷۴", publisher: "نشر مرکز", summary: "عشق در بستر سنت‌های جنوب ایران." },
+        { id: 4, title: "سووشون", author: "سیمین دانشور", translator: "-", year: "۱۳۴۸", publisher: "خوارزمی", summary: "اولین رمان معروف فارسی با موضوع عشق و مبارزه." },
+        { id: 5, title: "کلیدر", author: "محمود دولت‌آبادی", translator: "-", year: "۱۳۵۷", publisher: "نگاه", summary: "حماسه‌ای عاشقانه از زندگی روستاییان خراسان." },
+        { id: 6, title: "نخل و نارنج", author: "نادر ابراهیمی", translator: "-", year: "۱۳۷۵", publisher: "نشر روزگار", summary: "داستانی پراحساس از عشق و تعلق به خاک." },
+        { id: 7, title: "صدای آرچر", author: "میا شریدن", translator: "منا اختیاری", year: "1404", publisher: "آموت", cover: "../../static/images/archer.png", summary: `رمان «صدای آرچر» داستان زنی‌ست که به کابوس یک شب وحشتناک زنجیر شده و مردی که عشقش کلید آزادی زن است. همچنین داستان مرد بی‌صدایی است که با جراحتی طاقت‌فرسا زندگی می‌کند و زنی که به او کمک می‌کند تا صدایش را بازیابد. این کتاب، داستان رنج، تقدیر، و قدرت دگرگون‌کننده‌ی عشق است.
+
+هنگامی که «بری پریسکات» وارد شهر ساحلی و آرام پیلاین می‌شود، با تمام وجود امیدوار است این شهر همان جایی باشد که بالاخره آرامش ازدست‌رفته‌اش را در آن بیابد. در اولین روز اقامتش با آرچر هیل برخورد می‌کند؛ مرد منزوی و گوشه‌گیری که همچون بری، اسیر عذابی پنهان است. مردی که هیچ‌کس دیگری حاضر به دیدنش نیست.` },
+        { id: 8, title: "دخترک لالایی", author: "فرهاد حسن‌زاده", translator: "-", year: "۱۳۸۳", publisher: "کانون", summary: "عشق و تنهایی در دنیای نوجوانی." },
+        { id: 9, title: "عشق و چیزهای دیگر", author: "بیژن نجدی", translator: "-", year: "۱۳۷۶", publisher: "مرکز", summary: "مجموعه‌ای از داستان‌های کوتاه عاشقانه." },
+        { id: 10, title: "شازده احتجاب", author: "هوشنگ گلشیری", translator: "-", year: "۱۳۴۸", publisher: "نگاه", summary: "روایتی سوررئال از عشق و انحطاط." },
+        { id: 11, title: "طوبا و معنای شب", author: "شهرنوش پارسی‌پور", translator: "-", year: "۱۳۶۷", publisher: "نشر البرز", summary: "عشق و عرفان در هم تنیده." },
+        { id: 12, title: "شب ممکن", author: "قاسم هاشمی‌نژاد", translator: "-", year: "۱۳۸۰", publisher: "نگاه", summary: "داستانی از عشق در فضای آکادمیک." },
+        { id: 13, title: "رویای نیمه‌شب", author: "زویا پیرزاد", translator: "-", year: "۱۳۸۴", publisher: "نشر مرکز", summary: "عشق و تنهایی در زندگی زن امروزی." },
+        { id: 14, title: "ارمیا", author: "رضا امیرخانی", translator: "-", year: "۱۳۸۳", publisher: "سوره مهر", summary: "عشق و تعهد در دل تاریخ." },
+        { id: 15, title: "پرنده من", author: "فریبا وفی", translator: "-", year: "۱۳۸۱", publisher: "نشر مرکز", summary: "زندگی پرالتهاب عاشقانه یک زن." },
+        { id: 16, title: "سنجاب‌ها", author: "صادق چوبک", translator: "-", year: "۱۳۵۵", publisher: "نگاه", summary: "عشق و فقر در جنوب شهر." },
+        { id: 17, title: "مدار صفر درجه", author: "محمدرضا بایرامی", translator: "-", year: "۱۳۸۷", publisher: "نشر نی", summary: "عشق در بستر جنگ و بحران." },
+        { id: 18, title: "خواب زمستانی", author: "محمدرضا گودرزی", translator: "-", year: "۱۳۹۰", publisher: "نشر چشمه", summary: "تعلیق عاشقانه و روانشناختی." },
+        { id: 19, title: "بعد از پایان", author: "فرشته احمدی", translator: "-", year: "۱۳۹۳", publisher: "نشر آموت", summary: "درباره عشق‌های ناتمام." },
+        { id: 20, title: "دل تنگ", author: "نسیم مرعشی", translator: "-", year: "۱۳۹۵", publisher: "نشر چشمه", summary: "روایتی زنانه از عشق و مهاجرت." }
+    ];
+
+    function renderBooks() {
+        const grid = document.getElementById('booksGrid');
+        if (!grid) return;
+    
+        grid.innerHTML = '';
+        romanceBooks.forEach(book => {
+            const card = document.createElement('div');
+            card.className = 'book-card';
+            card.setAttribute('data-id', book.id);
+            card.addEventListener('click', () => {
+                localStorage.setItem('selectedBook', JSON.stringify(book));
+                window.location.href = '../books/book-detail.html';
+            });
+        
+            card.innerHTML = `
+                <div class="book-cover">
+                    ${book.cover ? 
+                        `<img src="${book.cover}" alt="${book.title}" style="width:100%; height:100%; object-fit:cover;">` : 
+                        `<i class="fas fa-book-open"></i>`
+                    }
+                </div>
+                <div class="book-info">
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">${book.author}</div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+    
+    renderBooks();
+</script>
+</body>
+</html>

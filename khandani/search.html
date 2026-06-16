@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جستجو | خواندنی</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdir/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="base.css">
+    <style>
+        .search-header {
+            background: linear-gradient(135deg, #6D071A 0%, #8B0F28 100%);
+            border-radius: 1.5rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            color: #FFF7F5;
+        }
+        
+        .search-header h1 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .search-header h1 i {
+            font-size: 1.6rem;
+        }
+        
+        .search-header p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 0.5rem;
+        }
+        
+        .search-query {
+            background-color: rgba(255, 247, 245, 0.15);
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            font-weight: bold;
+        }
+        
+        .results-count {
+            margin: 1rem 0;
+            padding: 0.5rem 1rem;
+            background-color: #f9f2ec;
+            border-radius: 1rem;
+            display: inline-block;
+            font-size: 0.8rem;
+            color: #6D071A;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .book-card {
+            background-color: #FFF7F5;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+        }
+        
+        .book-cover {
+            background: linear-gradient(145deg, #f0e4dc, #e6d5cb);
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 3px solid #6D071A;
+            overflow: hidden;
+        }
+        
+        .book-cover i {
+            font-size: 5rem;
+            color: #6D071A;
+            opacity: 0.7;
+        }
+        
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .book-info {
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .book-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2C2C2C;
+            line-height: 1.4;
+            margin-bottom: 0.3rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .book-author {
+            font-size: 0.7rem;
+            color: #8B0F28;
+            opacity: 0.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background-color: #FFF7F5;
+            border-radius: 1.5rem;
+            color: #636262;
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            color: #6D071A;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 600px) {
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+            .book-cover {
+                height: 170px;
+            }
+            .book-cover i {
+                font-size: 3.5rem;
+            }
+            .book-title {
+                font-size: 0.75rem;
+            }
+            .book-author {
+                font-size: 0.6rem;
+            }
+            .search-header h1 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="side-menu-right" id="sideMenuRight">
+    <div class="side-menu-right-header">
+        <h3>خواندنی</h3>
+        <i class="fas fa-times close-menu-right" id="closeMenuRight"></i>
+    </div>
+    <ul class="side-menu-right-list">
+        <li><a href="base.html"><i class="fas fa-home"></i> خانه</a></li>
+        <li><a href="#"><i class="fas fa-user-circle"></i> حساب کاربری</a></li>
+        <li><a href="#"><i class="fas fa-heart"></i> علاقه‌مندی‌ها</a></li>
+        <li><a href="#"><i class="fas fa-phone-alt"></i> تماس با ما</a></li>
+        <li><a href="#"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+        <li><a href="#" id="logoutLinkSideRight"><i class="fas fa-sign-out-alt"></i> خروج</a></li>
+    </ul>
+</div>
+<div class="menu-overlay-right" id="menuOverlayRight"></div>
+
+<div class="container">
+    <div class="navbar">
+        <div class="navbar-left">
+            <a href="base.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>خواندنی</span>
+            </a>
+            <div class="nav-links">
+                <a href="base.html" class="nav-link">خانه</a>
+                <a href="#" class="nav-link">درباره ما</a>
+                <a href="#" class="nav-link">تماس با ما</a>
+            </div>
+        </div>
+
+        <div class="category-dropdown">
+            <button class="category-btn" id="categoryBtn">
+                <i class="fas fa-layer-group"></i> <span>دسته‌بندی</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="category-menu" id="categoryMenu">
+                <a href="romance.html"><i class="fas fa-heart"></i> عاشقانه</a>
+                <a href="poetry.html"><i class="fas fa-feather-alt"></i> شعر</a>
+                <a href="mystery.html"><i class="fas fa-search"></i> معمایی، جنایی</a>
+                <a href="drama.html"><i class="fas fa-theater-masks"></i> درام</a>
+                <a href="family.html"><i class="fas fa-home"></i> خانوادگی</a>
+                <a href="fantasy.html"><i class="fas fa-mask"></i> فانتزی</a>
+                <a href="history.html"><i class="fas fa-history"></i> تاریخی</a>
+                <a href="young.html"><i class="fas fa-child"></i> نوجوان</a>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="جستجوی کتاب، نویسنده، ...">
+            <i class="fas fa-search" id="searchIcon"></i>
+        </div>
+
+        <a href="favorites.html" class="favorite-btn" id="favoriteBtn">
+            <i class="fas fa-heart"></i>
+            <span>علاقه‌مندی‌ها</span>
+        </a>
+
+        <div class="header-hamburger" id="headerHamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="profile-circle" id="profileCircle">
+            <i class="far fa-user"></i>
+        </div>
+    </div>
+
+    <div class="mobile-header-bar">
+        <div class="header-hamburger" id="mobileHamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="search-box">
+            <input type="text" id="mobileSearchInput" placeholder="جستجوی کتاب، نویسنده، ...">
+            <i class="fas fa-search" id="mobileSearchIcon"></i>
+        </div>
+    </div>
+
+    <main>
+        <div id="searchResultsContainer"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-book"></i> خواندنی</h4>
+                <p style="font-size:0.75rem; color:#636262; line-height:1.6;">مرجع آنلاین کتاب‌های فارسی، با بیش از ۱۰۰۰۰ جلد کتاب در ژانرهای مختلف.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> لینک‌های مفید</h4>
+                <ul>
+                    <li><a href="base.html"><i class="fas fa-angle-left"></i> خانه</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> جدیدترین کتاب‌ها</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> پرفروش‌ها</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> پیشنهاد هفته</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-headset"></i> پشتیبانی</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> تماس با ما</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> سوالات متداول</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> قوانین و مقررات</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> حریم خصوصی</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> گزارش مشکل</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-star"></i> محبوب‌ترین کتاب‌ها</h4>
+                <div class="popular-books">
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>صدای آرچر</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>صد سال تنهایی</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>جنایت و مکافات</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>شازده کوچولو</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>بوف کور</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div>خواندنی - تمامی حقوق محفوظ است</div>
+            <div><a href="#">درباره ما</a> | <a href="#">تماس با ما</a> | <a href="#">قوانین</a> | <a href="#">تبلیغات</a></div>
+        </div>
+    </footer>
+</div>
+
+<script src="base.js"></script>
+<script>
+    const allBooks = [
+        { id: 1, title: "چشم‌هایش", author: "بزرگ علوی", cover: null },
+        { id: 2, title: "سمفونی مردگان", author: "عباس معروفی", cover: null },
+        { id: 3, title: "بامداد خمار", author: "فتانه حاج‌سیدجوادی", cover: null },
+        { id: 4, title: "سووشون", author: "سیمین دانشور", cover: null },
+        { id: 5, title: "کلیدر", author: "محمود دولت‌آبادی", cover: null },
+        { id: 6, title: "نخل و نارنج", author: "نادر ابراهیمی", cover: null },
+        { id: 7, title: "صدای آرچر", author: "میا شریدن", cover: "images/archer.png" },
+        { id: 8, title: "دخترک لالایی", author: "فرهاد حسن‌زاده", cover: null },
+        { id: 9, title: "حافظ شیرازی", author: "حافظ", cover: null },
+        { id: 10, title: "سعدی", author: "سعدی شیرازی", cover: null },
+        { id: 11, title: "مولوی", author: "مولانا جلال‌الدین بلخی", cover: null },
+        { id: 12, title: "قتل در قطار سریع‌السیر شرق", author: "آگاتا کریستی", cover: null },
+        { id: 13, title: "ده بچه زنگی", author: "آگاتا کریستی", cover: null },
+        { id: 14, title: "هملت", author: "ویلیام شکسپیر", cover: null },
+        { id: 15, title: "صد سال تنهایی", author: "گابریل گارسیا مارکز", cover: null },
+        { id: 16, title: "هابیت", author: "جی. آر. آر. تالکین", cover: null },
+        { id: 17, title: "تاریخ بیهقی", author: "ابوالفضل بیهقی", cover: null },
+        { id: 18, title: "شازده کوچولو", author: "آنتوان دوسنت اگزوپری", cover: null }
+    ];
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function performSearch(query) {
+        const container = document.getElementById('searchResultsContainer');
+        if (!container) return;
+        
+        if (!query || query.trim() === '') {
+            container.innerHTML = `
+                <div class="no-results">
+                    <i class="fas fa-search"></i>
+                    <h3>جستجو کنید...</h3>
+                    <p>لطفا کلمه مورد نظر خود را در باکس جستجو وارد کنید.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        const searchTerm = query.trim().toLowerCase();
+        const results = allBooks.filter(book => 
+            book.title.toLowerCase().includes(searchTerm) || 
+            book.author.toLowerCase().includes(searchTerm)
+        );
+        
+        if (results.length === 0) {
+            container.innerHTML = `
+                <div class="search-header">
+                    <h1><i class="fas fa-search"></i> نتیجه جستجو</h1>
+                    <p>شما جستجو کردید: <span class="search-query">${escapeHtml(query)}</span></p>
+                </div>
+                <div class="no-results">
+                    <i class="fas fa-book-open"></i>
+                    <h3>نتیجه‌ای یافت نشد</h3>
+                    <p>کتابی با عنوان یا نویسنده "${escapeHtml(query)}" پیدا نشد.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = `
+            <div class="search-header">
+                <h1><i class="fas fa-search"></i> نتیجه جستجو</h1>
+                <p>شما جستجو کردید: <span class="search-query">${escapeHtml(query)}</span></p>
+            </div>
+            <div class="results-count">
+                <i class="fas fa-book"></i> ${results.length} کتاب یافت شد
+            </div>
+            <div class="books-grid" id="searchBooksGrid"></div>
+        `;
+        
+        const grid = document.getElementById('searchBooksGrid');
+        if (grid) {
+            results.forEach(book => {
+                const card = document.createElement('div');
+                card.className = 'book-card';
+                card.addEventListener('click', () => {
+                    localStorage.setItem('selectedBook', JSON.stringify(book));
+                    window.location.href = 'book-detail.html';
+                });
+                
+                card.innerHTML = `
+                    <div class="book-cover">
+                        ${book.cover ? 
+                            `<img src="${book.cover}" alt="${book.title}" style="width:100%; height:100%; object-fit:cover;">` : 
+                            `<i class="fas fa-book-open"></i>`
+                        }
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">${escapeHtml(book.title)}</div>
+                        <div class="book-author">${escapeHtml(book.author)}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchQuery = urlParams.get('q');
+    if (searchQuery) {
+        performSearch(searchQuery);
+    } else {
+        performSearch('');
+    }
+
+    function handleSearch(inputElement) {
+        const query = inputElement.value.trim();
+        if (query) {
+            window.location.href = 'search.html?q=' + encodeURIComponent(query);
+        }
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const searchIcon = document.getElementById('searchIcon');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+    const mobileSearchIcon = document.getElementById('mobileSearchIcon');
+
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleSearch(searchInput);
+        });
+    }
+    if (searchIcon) {
+        searchIcon.addEventListener('click', function() {
+            if (searchInput) handleSearch(searchInput);
+        });
+    }
+    if (mobileSearchInput) {
+        mobileSearchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleSearch(mobileSearchInput);
+        });
+    }
+    if (mobileSearchIcon) {
+        mobileSearchIcon.addEventListener('click', function() {
+            if (mobileSearchInput) handleSearch(mobileSearchInput);
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات کتاب | خواندنی</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdir/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="base.css">
+    <style>
+        .book-detail-container {
+            background-color: #FFF7F5;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .book-detail-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #E8DDD0;
+        }
+        
+        .book-detail-cover {
+            background: linear-gradient(145deg, #f0e4dc, #e6d5cb);
+            border-radius: 1rem;
+            width: 220px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #6D071A;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .book-detail-cover i {
+            font-size: 5rem;
+            color: #6D071A;
+            opacity: 0.8;
+        }
+        
+        .book-detail-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .book-detail-info {
+            flex: 1;
+        }
+        
+        .book-detail-info h1 {
+            color: #6D071A;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .book-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0.8rem;
+            margin: 1rem 0;
+            background: #f9f2ec;
+            padding: 1rem;
+            border-radius: 1rem;
+        }
+        
+        .meta-item {
+            font-size: 0.85rem;
+            color: #2C2C2C;
+        }
+        
+        .meta-item strong {
+            color: #6D071A;
+        }
+        
+        .book-summary {
+            margin-top: 1rem;
+            line-height: 1.9;
+            color: #444;
+            text-align: justify;
+        }
+        
+        .reviews-section {
+            margin-top: 2rem;
+        }
+        
+        .reviews-section h3 {
+            color: #6D071A;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .rating-stars {
+            display: inline-flex;
+            gap: 0.3rem;
+            direction: ltr;
+        }
+        
+        .star {
+            color: #FFD700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        
+        .star.gray {
+            color: #ddd;
+        }
+        
+        .star:hover {
+            transform: scale(1.1);
+        }
+        
+        .user-rating {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            background: #f9f2ec;
+            padding: 0.8rem;
+            border-radius: 1rem;
+        }
+        
+        .review-item {
+            background: #ffffff;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #E8DDD0;
+        }
+        
+        .review-user {
+            font-weight: 600;
+            color: #6D071A;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .review-user i {
+            font-size: 0.9rem;
+        }
+        
+        .review-text {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .review-date {
+            font-size: 0.7rem;
+            color: #999;
+            margin-top: 0.3rem;
+        }
+        
+        .add-review {
+            margin-top: 2rem;
+            background: #f9f2ec;
+            padding: 1.5rem;
+            border-radius: 1rem;
+        }
+        
+        .add-review h4 {
+            color: #6D071A;
+            margin-bottom: 0.8rem;
+        }
+        
+        .add-review textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            border: 1px solid #E8DDD0;
+            font-family: 'Vazir', sans-serif;
+            resize: vertical;
+            margin: 0.5rem 0;
+        }
+        
+        .add-review textarea:focus {
+            outline: none;
+            border-color: #6D071A;
+        }
+        
+        .submit-review {
+            background-color: #6D071A;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-family: 'Vazir', sans-serif;
+            transition: 0.2s;
+        }
+        
+        .submit-review:hover {
+            background-color: #8B0F28;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6D071A;
+            text-decoration: none;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            .book-detail-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .book-detail-cover {
+                width: 160px;
+                height: 210px;
+            }
+            .book-detail-info h1 {
+                font-size: 1.3rem;
+            }
+            .book-meta {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="side-menu-right" id="sideMenuRight">
+    <div class="side-menu-right-header">
+        <h3>خواندنی</h3>
+        <i class="fas fa-times close-menu-right" id="closeMenuRight"></i>
+    </div>
+    <ul class="side-menu-right-list">
+        <li><a href="base.html"><i class="fas fa-home"></i> خانه</a></li>
+        <li><a href="#"><i class="fas fa-user-circle"></i> حساب کاربری</a></li>
+        <li><a href="#"><i class="fas fa-heart"></i> علاقه‌مندی‌ها</a></li>
+        <li><a href="#"><i class="fas fa-phone-alt"></i> تماس با ما</a></li>
+        <li><a href="#"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+        <li><a href="#" id="logoutLinkSideRight"><i class="fas fa-sign-out-alt"></i> خروج</a></li>
+    </ul>
+</div>
+<div class="menu-overlay-right" id="menuOverlayRight"></div>
+
+<div class="container">
+    <div class="navbar">
+        <div class="navbar-left">
+            <a href="base.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>خواندنی</span>
+            </a>
+            <div class="nav-links">
+                <a href="base.html" class="nav-link">خانه</a>
+                <a href="#" class="nav-link">درباره ما</a>
+                <a href="#" class="nav-link">تماس با ما</a>
+            </div>
+        </div>
+
+        <div class="category-dropdown">
+            <button class="category-btn" id="categoryBtn">
+                <i class="fas fa-layer-group"></i> <span>دسته‌بندی</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="category-menu" id="categoryMenu">
+                <a href="romance.html"><i class="fas fa-heart"></i> عاشقانه</a>
+                <a href="#"><i class="fas fa-feather-alt"></i> شعر</a>
+                <a href="#"><i class="fas fa-search"></i> معمایی، جنایی</a>
+                <a href="#"><i class="fas fa-theater-masks"></i> درام</a>
+                <a href="#"><i class="fas fa-home"></i> خانوادگی</a>
+                <a href="#"><i class="fas fa-mask"></i> فانتزی</a>
+                <a href="#"><i class="fas fa-history"></i> تاریخی</a>
+                <a href="#"><i class="fas fa-child"></i> نوجوان</a>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="جستجوی کتاب، نویسنده، ...">
+            <i class="fas fa-search"></i>
+        </div>
+
+        <a href="favorites.html" class="favorite-btn" id="favoriteBtn">
+            <i class="fas fa-heart"></i>
+            <span>علاقه‌مندی‌ها</span>
+        </a>
+
+        <div class="header-hamburger" id="headerHamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="profile-circle" id="profileCircle">
+            <i class="far fa-user"></i>
+        </div>
+    </div>
+
+    <div class="mobile-header-bar">
+        <div class="header-hamburger" id="mobileHamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="جستجوی کتاب، نویسنده، ...">
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+
+    <main>
+        <a href="romance.html" class="back-link">
+            <i class="fas fa-arrow-right"></i> بازگشت به کتاب‌های عاشقانه
+        </a>
+        
+        <div class="book-detail-container" id="bookDetailContainer"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-book"></i> خواندنی</h4>
+                <p style="font-size:0.75rem; color:#636262; line-height:1.6;">مرجع آنلاین کتاب‌های فارسی، با بیش از ۱۰۰۰۰ جلد کتاب در ژانرهای مختلف.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> لینک‌های مفید</h4>
+                <ul>
+                    <li><a href="base.html"><i class="fas fa-angle-left"></i> خانه</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> جدیدترین کتاب‌ها</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> پرفروش‌ها</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> پیشنهاد هفته</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-headset"></i> پشتیبانی</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> تماس با ما</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> سوالات متداول</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> قوانین و مقررات</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> حریم خصوصی</a></li>
+                    <li><a href="#"><i class="fas fa-angle-left"></i> گزارش مشکل</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-star"></i> محبوب‌ترین کتاب‌ها</h4>
+                <div class="popular-books">
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>صدای آرچر</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>صد سال تنهایی</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>جنایت و مکافات</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>شازده کوچولو</span></div>
+                    <div class="popular-item"><i class="fas fa-angle-left"></i><span>بوف کور</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div>خواندنی - تمامی حقوق محفوظ است</div>
+            <div><a href="#">درباره ما</a> | <a href="#">تماس با ما</a> | <a href="#">قوانین</a> | <a href="#">تبلیغات</a></div>
+        </div>
+    </footer>
+</div>
+
+<script src="base.js"></script>
+<script>
+    let book = null;
+    try {
+        const stored = localStorage.getItem('selectedBook');
+        if (stored) book = JSON.parse(stored);
+    } catch(e) {}
+    
+    if (!book) {
+        window.location.href = 'romance.html';
+    }
+    
+    let reviews = JSON.parse(localStorage.getItem(`reviews_${book.id}`)) || [];
+    let userRating = localStorage.getItem(`userRating_${book.id}`) || null;
+    let currentUser = localStorage.getItem('loggedInUsername') || 'کاربر مهمان';
+    
+    function renderBookDetail() {
+        const container = document.getElementById('bookDetailContainer');
+        container.innerHTML = `
+            <div class="book-detail-header">
+                <div class="book-detail-cover">
+                    ${book.cover ? 
+                        `<img src="${book.cover}" alt="${book.title}">` : 
+                        `<i class="fas fa-book-open"></i>`
+                    }
+                </div>
+                <div class="book-detail-info">
+                    <h1>${book.title}</h1>
+                    <div class="book-meta">
+                        <div class="meta-item"><strong><i class="fas fa-user"></i> نویسنده:</strong> ${book.author}</div>
+                        <div class="meta-item"><strong><i class="fas fa-language"></i> مترجم:</strong> ${book.translator || '-'}</div>
+                        <div class="meta-item"><strong><i class="fas fa-calendar"></i> سال انتشار:</strong> ${book.year}</div>
+                        <div class="meta-item"><strong><i class="fas fa-building"></i> ناشر:</strong> ${book.publisher}</div>
+                    </div>
+                    <div class="book-summary">
+                        <strong><i class="fas fa-align-right"></i> خلاصه کتاب:</strong><br> ${book.summary}
+                    </div>
+                </div>
+            </div>
+            <div class="reviews-section">
+                <h3><i class="fas fa-star"></i> امتیاز و نظرات کاربران</h3>
+                <div class="user-rating">
+                    <span>امتیاز شما به این کتاب:</span>
+                    <div class="rating-stars" id="ratingStars">
+                        ${[1,2,3,4,5].map(star => `<i class="fas fa-star star ${userRating && userRating >= star ? '' : 'gray'}" data-rating="${star}"></i>`).join('')}
+                    </div>
+                    ${userRating ? `<span style="font-size:0.75rem; color:#6D071A;">امتیاز شما: ${userRating} از 5</span>` : ''}
+                </div>
+                <div id="reviewsList">
+                    ${reviews.length === 0 ? '<p style="color:#999; padding:1rem;">هنوز نظری ثبت نشده است. اولین نفر باشید!</p>' : 
+                        reviews.map(r => `
+                            <div class="review-item">
+                                <div class="review-user"><i class="fas fa-user-circle"></i> ${r.userName}</div>
+                                <div class="review-text">${r.text}</div>
+                                <div class="review-date">${r.date || ''}</div>
+                            </div>
+                        `).join('')
+                    }
+                </div>
+                <div class="add-review">
+                    <h4><i class="fas fa-edit"></i> نظر خود را بنویسید</h4>
+                    <textarea id="reviewText" rows="3" placeholder="نظر خود را درباره این کتاب بنویسید..."></textarea>
+                    <button class="submit-review" id="submitReviewBtn">ثبت نظر</button>
+                </div>
+            </div>
+        `;
+        
+        const stars = document.querySelectorAll('#ratingStars .star');
+        stars.forEach(star => {
+            star.addEventListener('click', (e) => {
+                const rating = parseInt(e.currentTarget.getAttribute('data-rating'));
+                userRating = rating;
+                localStorage.setItem(`userRating_${book.id}`, rating);
+                renderBookDetail();
+            });
+        });
+        
+        const submitBtn = document.getElementById('submitReviewBtn');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', () => {
+                const text = document.getElementById('reviewText').value.trim();
+                if (!text) {
+                    alert('لطفاً متن نظر را وارد کنید');
+                    return;
+                }
+                const now = new Date();
+                const persianDate = now.toLocaleDateString('fa-IR');
+                reviews.push({
+                    userName: currentUser,
+                    text: text,
+                    date: persianDate
+                });
+                localStorage.setItem(`reviews_${book.id}`, JSON.stringify(reviews));
+                document.getElementById('reviewText').value = '';
+                renderBookDetail();
+            });
+        }
+    }
+    
+    renderBookDetail();
+</script>
+</body>
+</html>

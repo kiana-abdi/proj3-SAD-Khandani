@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خواندنی — کتاب‌خانه‌ای برای تشنگان کلمه</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style_cleaned.css" />
+  </head>
+  <body>
+    <div class="side-menu-right" id="sideMenuRight">
+      <div class="side-menu-right-header">
+        <h3>خواندنی</h3>
+        <i class="fas fa-times close-menu-right" id="closeMenuRight"></i>
+      </div>
+      <ul class="side-menu-right-list">
+        <li>
+          <a href="#"><i class="fas fa-home"></i> خانه</a>
+        </li>
+        <li>
+          <a href="#"><i class="fas fa-user-circle"></i> حساب کاربری</a>
+        </li>
+        <li>
+          <a href="#"><i class="fas fa-heart"></i> علاقه‌مندی‌ها</a>
+        </li>
+        <li>
+          <a href="#"><i class="fas fa-phone-alt"></i> تماس با ما</a>
+        </li>
+        <li>
+          <a href="#"><i class="fas fa-info-circle"></i> درباره ما</a>
+        </li>
+        <li>
+          <a href="#" id="logoutLinkSideRight"
+            ><i class="fas fa-sign-out-alt"></i> خروج</a
+          >
+        </li>
+      </ul>
+    </div>
+    <div class="menu-overlay-right" id="menuOverlayRight"></div>
+    <div class="page-frame">
+      <!-- NAVBAR -->
+      <div class="base-navbar-wrap">
+        <div class="navbar">
+          <div class="navbar-left">
+            <a href="#" class="logo">
+              <i class="fas fa-book-open"></i> <span>خواندنی</span>
+            </a>
+            <div class="nav-links">
+              <a href="#" class="nav-link">خانه</a>
+              <a href="#" class="nav-link">درباره ما</a>
+              <a href="#" class="nav-link">تماس با ما</a>
+            </div>
+          </div>
+          <div class="category-dropdown">
+            <button class="category-btn" id="categoryBtn">
+              <i class="fas fa-layer-group"></i> <span>دسته‌بندی</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="category-menu" id="categoryMenu">
+              <a href="#"><i class="fas fa-ghost"></i> ترسناک</a>
+              <a href="#"><i class="fas fa-heart"></i> عاشقانه</a>
+              <a href="#"><i class="fas fa-compass"></i> ماجراجویی</a>
+              <a href="#"><i class="fas fa-mask"></i> فانتزی</a>
+              <a href="#"><i class="fas fa-search"></i> معما</a>
+              <a href="#"><i class="fas fa-rocket"></i> علمی‌تخیلی</a>
+            </div>
+          </div>
+          <div class="search-box">
+            <input type="text" placeholder="جستجوی کتاب، نویسنده، ..." />
+            <i class="fas fa-search"></i>
+          </div>
+          <a href="favorites.html" class="favorite-btn" id="favoriteBtn">
+            <i class="fas fa-heart"></i> <span>علاقه‌مندی‌ها</span>
+          </a>
+          <div class="header-hamburger" id="headerHamburger">
+            <i class="fas fa-bars"></i>
+          </div>
+          <div class="profile-circle" id="profileCircle">
+            <i class="far fa-user"></i>
+          </div>
+        </div>
+        <div class="mobile-header-bar">
+          <div class="header-hamburger" id="mobileHamburger">
+            <i class="fas fa-bars"></i>
+          </div>
+          <div class="search-box">
+            <input type="text" placeholder="جستجوی کتاب، نویسنده، ..." />
+            <i class="fas fa-search"></i>
+          </div>
+        </div>
+      </div>
+      <!-- HERO -->
+      <section class="hero">
+        <img
+          class="heroimg"
+          src="images/images/6A0E1D0D-DEB6-454A-89EB-88B3284F0EE1.jpg"
+          alt="تصویر معرفی کتاب"
+        />
+        <div class="herooverlay"></div>
+        <div class="herocaption">
+          <h1>جهانی از کلمات<br />منتظر توست</h1>
+          <p>کتاب‌هایی برای هر لحظه، هر حال، هر روح</p>
+          <a href="#popular" class="herocta">
+            <i class="fa-solid fa-arrow-left"></i> کشف کتاب‌ها
+          </a>
+        </div>
+        <div class="herodots">
+          <div class="herodot herodot--active"></div>
+          <div class="herodot"></div>
+          <div class="herodot"></div>
+        </div>
+      </section>
+      <!-- MAIN -->
+      <main>
+        <div class="container main-pad">
+          <!-- محبوب‌ترین -->
+          <section class="book-section reveal" id="popular">
+            <div class="book-sectionheader">
+              <h2 class="section-title">محبوب‌ترین</h2>
+            </div>
+            <div class="carousel-wrap">
+              <button
+                class="carousel-side-btn carousel-prev"
+                data-target="carousel-popular"
+                aria-label="قبلی"
+              >
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <div class="carousel-track">
+                <div class="book-carousel" id="carousel-popular">
+                  <div class="book-card reveal reveal-delay-1">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/BF7F4C0E-1F38-4B26-A02D-F2A6453A82BD.jpg"
+                        alt="۱۹۸۴"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">۱۹۸۴</div>
+                      <div class="book-cardauthor">جورج اورول</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-2">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/5837BB99-4331-4BF4-B9F3-1B16D78D6EBD.jpg"
+                        alt="بینوایان"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">بینوایان</div>
+                      <div class="book-cardauthor">ویکتور هوگو</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-3">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/A52B6888-467A-4760-9084-D82F66B21160.jpg"
+                        alt="غرور و تعصب"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">غرور و تعصب</div>
+                      <div class="book-cardauthor">جین آستن</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-4">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/F4BDE093-FCF4-44BD-90D5-1A0155EBF486.jpg"
+                        alt="قلعه حیوانات"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">قلعه حیوانات</div>
+                      <div class="book-cardauthor">جورج اورول</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-5">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/54608876-B9A4-4DB2-99AF-FC7D277B4E69.jpg"
+                        alt="بامداد خمار"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">بامداد خمار</div>
+                      <div class="book-cardauthor">فتانه حاج‌سید جوادی</div>
+                    </div>
+                  </div>
+                  <div class="book-card">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/84254D9B-2DC5-494E-93E2-39D7B3C1B8C3.jpg"
+                        alt="بوف کور"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">بوف کور</div>
+                      <div class="book-cardauthor">صادق هدایت</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="carousel-side-btn carousel-next"
+                data-target="carousel-popular"
+                aria-label="بعدی"
+              >
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+            </div>
+          </section>
+          <!-- عاشقانه -->
+          <section class="book-section reveal">
+            <div class="book-sectionheader">
+              <h2 class="section-title">عاشقانه</h2>
+            </div>
+            <div class="carousel-wrap">
+              <button
+                class="carousel-side-btn carousel-prev"
+                data-target="carousel-romance"
+                aria-label="قبلی"
+              >
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <div class="carousel-track">
+                <div class="book-carousel" id="carousel-romance">
+                  <div class="book-card reveal reveal-delay-1">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/C6233044-0E4B-43CA-96D7-82617EA314C2.jpg"
+                        alt="جین ایر"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">جین ایر</div>
+                      <div class="book-cardauthor">شارلوت برونته</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-2">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/39822085-BED3-43BC-A639-75563B9ED4AB.jpg"
+                        alt="من پیش از تو"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">من پیش از تو</div>
+                      <div class="book-cardauthor">جوجو مویز</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-3">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/9192064D-A89B-4DF2-A815-ACD55210DDF4.jpg"
+                        alt="بلندی‌های بادگیر"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">بلندی‌های بادگیر</div>
+                      <div class="book-cardauthor">امیلی برونته</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-4">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/A52B6888-467A-4760-9084-D82F66B21160.jpg"
+                        alt="غرور و تعصب"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">غرور و تعصب</div>
+                      <div class="book-cardauthor">جین آستن</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-5">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/F4BDE093-FCF4-44BD-90D5-1A0155EBF486.jpg"
+                        alt="قلعه حیوانات"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">قلعه حیوانات</div>
+                      <div class="book-cardauthor">جورج اورول</div>
+                    </div>
+                  </div>
+                  <div class="book-card">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/BF7F4C0E-1F38-4B26-A02D-F2A6453A82BD.jpg"
+                        alt="۱۹۸۴"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">۱۹۸۴</div>
+                      <div class="book-cardauthor">جورج اورول</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="carousel-side-btn carousel-next"
+                data-target="carousel-romance"
+                aria-label="بعدی"
+              >
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+            </div>
+          </section>
+          <!-- ادبیات فارسی -->
+          <section class="book-section reveal">
+            <div class="book-sectionheader">
+              <h2 class="section-title">ادبیات فارسی</h2>
+            </div>
+            <div class="carousel-wrap">
+              <button
+                class="carousel-side-btn carousel-prev"
+                data-target="carousel-persian"
+                aria-label="قبلی"
+              >
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <div class="carousel-track">
+                <div class="book-carousel" id="carousel-persian">
+                  <div class="book-card reveal reveal-delay-1">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/54608876-B9A4-4DB2-99AF-FC7D277B4E69.jpg"
+                        alt="بامداد خمار"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">بامداد خمار</div>
+                      <div class="book-cardauthor">فتانه حاج‌سید جوادی</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-2">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/A4A5B3B0-4501-4320-A42A-74F6CEA0F71F.jpg"
+                        alt="چشم‌هایش"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">چشم‌هایش</div>
+                      <div class="book-cardauthor">بزرگ علوی</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-3">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/84254D9B-2DC5-494E-93E2-39D7B3C1B8C3.jpg"
+                        alt="بوف کور"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">بوف کور</div>
+                      <div class="book-cardauthor">صادق هدایت</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-4">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/58574C60-3430-47A3-82CB-A0C917A4C223.jpg"
+                        alt="سمفونی مردگان"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">سمفونی مردگان</div>
+                      <div class="book-cardauthor">عباس معروفی</div>
+                    </div>
+                  </div>
+                  <div class="book-card reveal reveal-delay-5">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/F4BDE093-FCF4-44BD-90D5-1A0155EBF486.jpg"
+                        alt="قلعه حیوانات"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">قلعه حیوانات</div>
+                      <div class="book-cardauthor">جورج اورول</div>
+                    </div>
+                  </div>
+                  <div class="book-card">
+                    <div class="book-cardcover">
+                      <img
+                        src="images/images/5837BB99-4331-4BF4-B9F3-1B16D78D6EBD.jpg"
+                        alt="بینوایان"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="book-cardbody">
+                      <div class="book-cardtitle">بینوایان</div>
+                      <div class="book-cardauthor">ویکتور هوگو</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="carousel-side-btn carousel-next"
+                data-target="carousel-persian"
+                aria-label="بعدی"
+              >
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="base-footer">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4><i class="fas fa-book"></i> خواندنی</h4>
+            <p class="footer-description">
+              مرجع آنلاین کتاب‌های فارسی، با بیش از ۱۰۰۰۰ جلد کتاب در ژانرهای
+              مختلف.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-telegram"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4><i class="fas fa-link"></i> لینک‌های مفید</h4>
+            <ul>
+              <li>
+                <a href="#"><i class="fas fa-angle-left"></i> خانه</a>
+              </li>
+              <li>
+                <a href="#"
+                  ><i class="fas fa-angle-left"></i> جدیدترین کتاب‌ها</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-angle-left"></i> پرفروش‌ها</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-angle-left"></i> پیشنهاد هفته</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4><i class="fas fa-headset"></i> پشتیبانی</h4>
+            <ul>
+              <li>
+                <a href="#"><i class="fas fa-angle-left"></i> تماس با ما</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-angle-left"></i> سوالات متداول</a>
+              </li>
+              <li>
+                <a href="#"
+                  ><i class="fas fa-angle-left"></i> قوانین و مقررات</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-angle-left"></i> حریم خصوصی</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-angle-left"></i> گزارش مشکل</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4><i class="fas fa-star"></i> محبوب‌ترین کتاب‌ها</h4>
+            <div class="popular-books">
+              <div class="popular-item">
+                <i class="fas fa-angle-left"></i> <span>صدای آرچر</span>
+              </div>
+              <div class="popular-item">
+                <i class="fas fa-angle-left"></i> <span>صد سال تنهایی</span>
+              </div>
+              <div class="popular-item">
+                <i class="fas fa-angle-left"></i> <span>جنایت و مکافات</span>
+              </div>
+              <div class="popular-item">
+                <i class="fas fa-angle-left"></i> <span>شازده کوچولو</span>
+              </div>
+              <div class="popular-item">
+                <i class="fas fa-angle-left"></i> <span>بوف کور</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>خواندنی - تمامی حقوق محفوظ است</div>
+          <div>
+            <a href="#">درباره ما</a> | <a href="#">تماس با ما</a> |
+            <a href="#">قوانین</a> | <a href="#">تبلیغات</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.08 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+      const dots = document.querySelectorAll(".herodot");
+      const heroImg = document.querySelector(".heroimg");
+      const heroImages = [
+        "images/images/6A0E1D0D-DEB6-454A-89EB-88B3284F0EE1.jpg",
+        "images/images/BF7F4C0E-1F38-4B26-A02D-F2A6453A82BD.jpg",
+        "images/images/39822085-BED3-43BC-A639-75563B9ED4AB.jpg",
+      ];
+      let current = 0;
+      setInterval(() => {
+        dots[current].classList.remove("herodot--active");
+        current = (current + 1) % dots.length;
+        dots[current].classList.add("herodot--active");
+        heroImg.src = heroImages[current];
+      }, 3000);
+      function scrollCarousel(carouselId, direction) {
+        const carousel = document.getElementById(carouselId);
+        if (!carousel) return;
+        const card = carousel.querySelector(".book-card");
+        if (!card) return;
+        const gap = parseFloat(getComputedStyle(carousel).gap) || 22;
+        const cardWidth = card.offsetWidth + gap;
+        carousel.scrollBy({
+          left: direction * cardWidth * 2,
+          behavior: "smooth",
+        });
+      }
+      document.querySelectorAll(".carousel-next").forEach((btn) => {
+        btn.addEventListener("click", () =>
+          scrollCarousel(btn.dataset.target, -1),
+        );
+      });
+      document.querySelectorAll(".carousel-prev").forEach((btn) => {
+        btn.addEventListener("click", () =>
+          scrollCarousel(btn.dataset.target, 1),
+        );
+      });
+      const sideMenu = document.getElementById("sideMenuRight");
+      const hamburgerIcon = document.getElementById("headerHamburger");
+      const mobileHamburger = document.getElementById("mobileHamburger");
+      const closeMenu = document.getElementById("closeMenuRight");
+      const menuOverlay = document.getElementById("menuOverlayRight");
+      const profileCircle = document.getElementById("profileCircle");
+      const favoriteBtn = document.getElementById("favoriteBtn");
+      const logoutLinkSide = document.getElementById("logoutLinkSideRight");
+      const categoryBtn = document.getElementById("categoryBtn");
+      const categoryMenu = document.getElementById("categoryMenu");
+      let isLoggedIn = false;
+      const userLogged = localStorage.getItem("isLoggedIn");
+      if (userLogged === "true") {
+        isLoggedIn = true;
+      }
+      let logoutMenu = null;
+      function removeLogoutMenu() {
+        if (logoutMenu && logoutMenu.parentNode) {
+          logoutMenu.parentNode.removeChild(logoutMenu);
+          logoutMenu = null;
+        }
+      }
+      function createAndShowLogoutMenu(event) {
+        removeLogoutMenu();
+        const rect = profileCircle.getBoundingClientRect();
+        logoutMenu = document.createElement("div");
+        logoutMenu.id = "logoutMenu";
+        logoutMenu.innerHTML =
+          '<button id="logoutButton"><i class="fas fa-sign-out-alt"></i> خروج</button>';
+        logoutMenu.style.cssText =
+          "position:fixed;background:white;border:1px solid #ddd;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1);z-index:1000;";
+        logoutMenu.style.top = rect.bottom + 5 + "px";
+        logoutMenu.style.right = window.innerWidth - rect.right + "px";
+        const logoutButton = logoutMenu.querySelector("#logoutButton");
+        logoutButton.style.cssText =
+          "padding:10px 20px;border:none;background:transparent;cursor:pointer;width:100%;text-align:right;font-family:inherit;font-size:14px;color:#333;display:flex;align-items:center;gap:8px;";
+        logoutButton.addEventListener("click", function (e) {
+          e.stopPropagation();
+          localStorage.removeItem("isLoggedIn");
+          isLoggedIn = false;
+          updateUIByLoginStatus();
+          updateSideMenuByLoginStatus();
+          removeLogoutMenu();
+          window.location.href = "log_in.html";
+        });
+        document.body.appendChild(logoutMenu);
+        setTimeout(() => {
+          document.addEventListener("click", function removeOnClick(e) {
+            if (
+              logoutMenu &&
+              !logoutMenu.contains(e.target) &&
+              e.target !== profileCircle
+            ) {
+              removeLogoutMenu();
+              document.removeEventListener("click", removeOnClick);
+            }
+          });
+        }, 0);
+      }
+      function updateSideMenuByLoginStatus() {
+        const sideMenuList = document.querySelector(".side-menu-right-list");
+        if (!sideMenuList) return;
+        const accountItem = sideMenuList.querySelector("li:nth-child(2)");
+        const favoritesItem = sideMenuList.querySelector("li:nth-child(3)");
+        const logoutItem = sideMenuList.querySelector("li:last-child");
+        if (isLoggedIn) {
+          if (accountItem) accountItem.style.display = "block";
+          if (favoritesItem) favoritesItem.style.display = "block";
+          if (logoutItem) {
+            logoutItem.style.display = "block";
+          }
+        } else {
+          if (accountItem) accountItem.style.display = "none";
+          if (favoritesItem) favoritesItem.style.display = "none";
+          if (logoutItem) {
+            const logoutLink = logoutItem.querySelector("a");
+            if (logoutLink) {
+              logoutLink.innerHTML =
+                '<i class="fas fa-sign-in-alt"></i> ورود / ثبت نام';
+              logoutLink.href = "log_in.html";
+              logoutLink.removeAttribute("id");
+            }
+            logoutItem.style.display = "block";
+          }
+        }
+      }
+      function updateUIByLoginStatus() {
+        if (isLoggedIn) {
+          profileCircle.innerHTML = '<i class="far fa-user"></i>';
+          profileCircle.style.backgroundColor = "#6D071A";
+          profileCircle.style.width = "42px";
+          profileCircle.style.height = "42px";
+          profileCircle.style.display = "flex";
+          profileCircle.style.alignItems = "center";
+          profileCircle.style.justifyContent = "center";
+          profileCircle.classList.add("logged-in");
+          favoriteBtn.style.display = "flex";
+        } else {
+          profileCircle.innerHTML =
+            '<button class="login-btn-nav" id="loginBtnNav">ورود <span class="separator">|</span> ثبت نام</button>';
+          profileCircle.style.backgroundColor = "transparent";
+          profileCircle.style.width = "auto";
+          profileCircle.style.height = "auto";
+          profileCircle.style.display = "inline-flex";
+          profileCircle.classList.remove("logged-in");
+          favoriteBtn.style.display = "none";
+        }
+      }
+      updateUIByLoginStatus();
+      updateSideMenuByLoginStatus();
+      function openSideMenu() {
+        sideMenu.classList.add("open");
+        menuOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+      function closeSideMenu() {
+        sideMenu.classList.remove("open");
+        menuOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+      if (hamburgerIcon) hamburgerIcon.addEventListener("click", openSideMenu);
+      if (mobileHamburger)
+        mobileHamburger.addEventListener("click", openSideMenu);
+      if (closeMenu) closeMenu.addEventListener("click", closeSideMenu);
+      if (menuOverlay) menuOverlay.addEventListener("click", closeSideMenu);
+      categoryBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        categoryMenu.classList.toggle("show");
+      });
+      document.addEventListener("click", function (event) {
+        if (
+          !categoryBtn.contains(event.target) &&
+          !categoryMenu.contains(event.target)
+        ) {
+          categoryMenu.classList.remove("show");
+        }
+      });
+      profileCircle.addEventListener("click", function (event) {
+        if (isLoggedIn) {
+          event.stopPropagation();
+          createAndShowLogoutMenu(event);
+        } else {
+          if (
+            event.target.tagName === "BUTTON" ||
+            event.target.id === "loginBtnNav"
+          ) {
+            window.location.href = "log_in.html";
+          }
+        }
+      });
+      if (logoutLinkSide) {
+        logoutLinkSide.addEventListener("click", function (e) {
+          e.preventDefault();
+          localStorage.removeItem("isLoggedIn");
+          isLoggedIn = false;
+          updateUIByLoginStatus();
+          updateSideMenuByLoginStatus();
+          closeSideMenu();
+          window.location.href = "log_in.html";
+        });
+      }
+      window.setUserLoggedIn = function () {
+        isLoggedIn = true;
+        localStorage.setItem("isLoggedIn", "true");
+        updateUIByLoginStatus();
+        updateSideMenuByLoginStatus();
+        removeLogoutMenu();
+      };
+      window.setUserLoggedOut = function () {
+        isLoggedIn = false;
+        localStorage.removeItem("isLoggedIn");
+        updateUIByLoginStatus();
+        updateSideMenuByLoginStatus();
+        removeLogoutMenu();
+      };
+    </script>
+  </body>
+</html>

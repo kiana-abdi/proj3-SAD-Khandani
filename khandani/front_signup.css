@@ -1,0 +1,289 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #6D071A;
+    font-family: 'Vazir', 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.login-container {
+    max-width: 1100px;
+    width: 100%;
+    background-color: #FFF7F5;
+    border-radius: 2rem;
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.form-wrapper {
+    flex: 1.1;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.white-card {
+    background-color: #FFFFFF;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 1rem 1rem;
+    width: 100%;
+    max-width: 600px;
+    transition: all 0.3s;
+}
+
+.image-section {
+    flex: 1;
+    background-color: #FFF7F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.image-section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 1.5rem;
+}
+
+.login-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'Vazir', 'Poppins', sans-serif;
+    margin-bottom: 1rem;
+    margin-top: 0.001rem;
+    text-align: center;
+    color: #6D071A;
+}
+
+.input-group {
+    margin-bottom: 1rem;
+    width: 100%;
+    position: relative;
+}
+
+.input-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+    color: #6D071A;
+    text-align: right;
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+}
+
+.input-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6D071A;
+    font-size: 1.1rem;
+    background-color: transparent;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.6rem 2.8rem 0.6rem 1rem;
+    font-size: 0.95rem;
+    border: 1.5px solid #E8DDD0;
+    border-radius: 1rem;
+    background-color: #FFFFFF;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+    outline: none;
+    text-align: right;
+    color: #2C2C2C;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.input-field:focus {
+    border-color: #6D071A;
+    box-shadow: 0 0 0 3px rgba(109, 7, 26, 0.2);
+}
+
+.input-field::placeholder {
+    color: #636262;
+    font-weight: 400;
+    font-size: 0.8rem;
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+}
+
+.register-prompt {
+    margin: 1rem 0 0.3rem 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #636262;
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+}
+
+.register-link {
+    color: #6D071A;
+    text-decoration: none;
+    font-weight: 700;
+    margin-right: 0.3rem;
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+}
+
+.register-link:hover {
+    color: #ac5e6d;
+    border-bottom: 1px solid #ac5e6d;
+}
+
+.login-btn {
+    width: 100%;
+    background-color: #6D071A;
+    color: white;
+    border: none;
+    margin-top: 1rem;
+    padding: 0.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Vazir', 'Poppins', sans-serif;
+    box-shadow: 0 10px 35px -12px rgba(109, 7, 26, 0.8);
+}
+
+.login-btn:hover {
+    background-color: #636262;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(109, 7, 26, 0.25);
+}
+
+.title-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.title-decoration .line {
+    width: 40px;
+    height: 1.5px;
+    background-color: #6D071A;
+    opacity: 0.4;
+}
+
+.title-decoration i {
+    font-size: 1.3rem;
+    color: #6D071A;
+    -webkit-text-stroke: 1px #6D071A;
+    color: transparent;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    text-align: right;
+    display: none;
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+}
+
+.help-text {
+    color: #6c757d;
+    font-size: 0.7rem;
+    margin-top: 0.25rem;
+    text-align: right;
+    display: none;
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-field {
+    padding-left: 2.5rem !important;
+    padding-right: 2.8rem !important;
+}
+
+.toggle-password {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #6D071A;
+    z-index: 10;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-password i {
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+.toggle-password:hover {
+    color: #ac5e6d;
+}
+
+.input-group .input-icon,
+.password-wrapper .toggle-password {
+    transition: none;
+}
+
+.password-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper .toggle-password {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column-reverse;
+    }
+
+    .image-section {
+        padding: 1rem;
+        min-height: auto;
+    }
+
+    .image-section img {
+        max-width: 220px;
+        max-height: 200px;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .form-wrapper {
+        padding: 1rem;
+    }
+
+    .white-card {
+        padding: 1.5rem;
+        max-width: 95%;
+    }
+
+    .login-title {
+        font-size: 1.8rem;
+    }
+}

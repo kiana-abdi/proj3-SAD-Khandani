@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Log in</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdir/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #6D071A;
+            font-family: 'Vazir', 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .login-container {
+            max-width: 1100px;
+            width: 100%;
+            background-color: #FFF7F5;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-wrap: wrap;
+            overflow: hidden;
+        }
+
+        .form-wrapper {
+            flex: 1.1;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .white-card {
+            background-color: #FFFFFF;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 2rem 2rem;
+            width: 100%;
+            max-width: 600px;
+            transition: all 0.3s;
+        }
+
+        .image-section {
+            flex: 1;
+            background-color: #FFF7F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 1.5rem;
+        }
+
+        .login-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Vazir', 'Poppins', sans-serif;
+            margin-bottom: 1.8rem;
+            text-align: center;
+            color: #6D071A;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            width: 100%;
+            position: relative;
+        }
+
+        .input-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-family: 'Vazir', 'Segoe UI', sans-serif;
+            color: #6D071A;
+            text-align: right;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 45px;
+            color: #6D071A;
+            font-size: 1.1rem;
+            background-color: transparent;
+            -webkit-text-stroke: 1px #6D071A;
+        }
+
+        .toggle-password {
+            position: absolute;
+            left: 15px;
+            top: 45px;
+            cursor: pointer;
+            color: #6D071A;
+            font-size: 1.1rem;
+            opacity: 1;
+            transition: 0.2s;
+            z-index: 10;
+        }
+
+        .toggle-password:hover {
+            opacity: 0.7;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.85rem 2.8rem 0.85rem 2.8rem;
+            font-size: 0.95rem;
+            font-family: 'Vazir', 'Segoe UI', sans-serif;
+            border: 1.5px solid #E8DDD0;
+            border-radius: 1rem;
+            background-color: #FFFFFF;
+            transition: all 0.2s ease;
+            outline: none;
+            text-align: right;
+            color: #2C2C2C;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .input-field:focus {
+            border-color: #6D071A;
+            box-shadow: 0 0 0 3px rgba(109, 7, 26, 0.2);
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: #636262;
+            font-weight: 400;
+            font-size: 0.8rem;
+            font-family: 'Vazir', 'Segoe UI', sans-serif;
+        }
+
+        .register-prompt {
+            margin: 1rem 0 1.5rem 0;
+            text-align: right;
+            font-size: 0.85rem;
+            font-family: 'Vazir', 'Segoe UI', sans-serif;
+            color: #636262;
+        }
+
+        .register-link {
+            color: #6D071A;
+            text-decoration: none;
+            font-weight: 700;
+            margin-right: 0.3rem;
+            font-family: 'Vazir', 'Segoe UI', sans-serif;
+        }
+
+        .register-link:hover {
+            color: #ac5e6d;
+            border-bottom: 1px solid #ac5e6d;
+        }
+
+        .login-btn {
+            width: 100%;
+            background-color: #6D071A;
+            color: white;
+            border: none;
+            padding: 0.85rem;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Vazir', 'Poppins', sans-serif;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 10px 35px -12px rgba(109, 7, 26, 0.8);
+        }
+
+        .login-btn:hover {
+            background-color: #636262;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(109, 7, 26, 0.25);
+        }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+            text-align: right;
+            font-weight: 500;
+            font-family: 'Vazir', 'Segoe UI', sans-serif;
+        }
+
+        .general-error {
+            color: #d32f2f;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background-color: #ffebee;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-family: 'Vazir', 'Segoe UI', sans-serif;
+        }
+
+        .success-message {
+            color: #2e7d32;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background-color: #e8f5e9;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-family: 'Vazir', 'Segoe UI', sans-serif;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column-reverse;
+            }
+
+            .image-section {
+                padding: 1rem;
+                min-height: auto;
+            }
+
+            .image-section img {
+                max-width: 220px;
+                max-height: 200px;
+                display: block;
+                margin: 0 auto;
+            }
+
+            .form-wrapper {
+                padding: 1rem;
+            }
+
+            .white-card {
+                padding: 1.5rem;
+                max-width: 95%;
+            }
+
+            .login-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="form-wrapper">
+        <div class="white-card">
+            <h1 class="login-title">ورود</h1>
+
+            <div class="input-group">
+                <i class="far fa-envelope input-icon"></i>
+                <label class="input-label">ایمیل</label>
+                <input type="email" class="input-field" id="emailInput" placeholder="لطفا ایمیل خود را وارد کنید.">
+            </div>
+
+            <div class="input-group" id="passwordGroup">
+                <i class="fas fa-lock input-icon"></i>
+                <label class="input-label">رمز عبور</label>
+                <input type="password" class="input-field" id="passwordInput" placeholder="لطفا رمز عبور خود را وارد کنید.">
+                <i class="far fa-eye toggle-password" id="togglePassword"></i>
+            </div>
+
+            <div class="register-prompt">
+                <span>هنوز حساب کاربری ندارید؟</span>
+                <a href="#" class="register-link">ثبت نام کنید</a>
+            </div>
+
+            <button class="login-btn" id="loginBtn">ورود</button>
+        </div>
+    </div>
+
+    <div class="image-section">
+        <img src="https://s6.uplod.ir/i/01204/gzd7z20dcp68.jpg" alt="تصویر لاگین">
+    </div>
+</div>
+
+<script>
+    const emailInput = document.getElementById('emailInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const togglePassword = document.getElementById('togglePassword');
+
+    let isPasswordVisible = false;
+
+    togglePassword.addEventListener('click', function() {
+        isPasswordVisible = !isPasswordVisible;
+        
+        if (isPasswordVisible) {
+            passwordInput.type = 'text';
+            togglePassword.classList.remove('fa-eye');
+            togglePassword.classList.add('fa-eye-slash');
+            togglePassword.style.webkitTextStroke = '0';
+            togglePassword.style.color = '#6D071A';
+        } else {
+            passwordInput.type = 'password';
+            togglePassword.classList.remove('fa-eye-slash');
+            togglePassword.classList.add('fa-eye');
+        }
+    });
+
+    function removeErrorMessage(inputElement) {
+        const existingError = inputElement.parentElement.querySelector('.error-message');
+        if (existingError) {
+            existingError.remove();
+        }
+        inputElement.style.borderColor = '#E8DDD0';
+        inputElement.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.15)';
+    }
+
+    function showError(inputElement, message) {
+        removeErrorMessage(inputElement);
+        
+        inputElement.style.borderColor = '#d32f2f';
+        inputElement.style.boxShadow = '0 0 0 2px rgba(211, 47, 47, 0.2)';
+        
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-message';
+        errorDiv.textContent = message;
+        
+        inputElement.parentElement.appendChild(errorDiv);
+    }
+
+    function isValidEmail(email) {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailPattern.test(email);
+    }
+
+    function isValidPassword(password) {
+        return password.length >= 8;
+    }
+
+    function validateForm() {
+        let isValid = true;
+        
+        removeErrorMessage(emailInput);
+        removeErrorMessage(passwordInput);
+        
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+        
+        if (email === '') {
+            showError(emailInput, 'تکمیل این بخش اجباری می‌باشد');
+            isValid = false;
+        } else if (!isValidEmail(email)) {
+            showError(emailInput, 'لطفا یک ایمیل معتبر وارد کنید');
+            isValid = false;
+        }
+        
+        if (password === '') {
+            showError(passwordInput, 'تکمیل این بخش اجباری می‌باشد');
+            isValid = false;
+        } else if (!isValidPassword(password)) {
+            showError(passwordInput, 'رمز عبور باید حداقل ۸ کاراکتر باشد');
+            isValid = false;
+        }
+        
+        return isValid;
+    }
+
+    
+
+    function removeGeneralError() {
+        const existingGeneralError = document.querySelector('.general-error');
+        if (existingGeneralError) {
+            existingGeneralError.remove();
+        }
+    }
+
+    function showGeneralError() {
+        removeGeneralError();
+        
+        const generalError = document.createElement('div');
+        generalError.className = 'general-error';
+        generalError.textContent = 'ایمیل یا رمز عبور اشتباه است';
+        
+        const registerPrompt = document.querySelector('.register-prompt');
+        registerPrompt.parentElement.insertBefore(generalError, loginBtn);
+    }
+
+    function showSuccess() {
+        removeGeneralError();
+        
+        const existingSuccess = document.querySelector('.success-message');
+        if (existingSuccess) {
+            existingSuccess.remove();
+        }
+        
+        const successDiv = document.createElement('div');
+        successDiv.className = 'success-message';
+        successDiv.textContent = '✓ ورود با موفقیت انجام شد!';
+        
+        const registerPrompt = document.querySelector('.register-prompt');
+        registerPrompt.parentElement.insertBefore(successDiv, loginBtn);
+        
+        setTimeout(() => {
+            alert('خوش آمدید!');
+        }, 500);
+    }
+
+    function checkLogin(email, password) {
+        const validEmail = "admin@example.com";
+        const validPassword = "12345678";
+        
+        return (email === validEmail && password === validPassword);
+    }
+
+    loginBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        removeGeneralError();
+        
+        const existingSuccess = document.querySelector('.success-message');
+        if (existingSuccess) {
+            existingSuccess.remove();
+        }
+        
+        if (validateForm()) {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (checkLogin(email, password)) {
+                showSuccess();
+            } else {
+                showGeneralError();
+            }
+        }
+    });
+
+    emailInput.addEventListener('input', function() {
+        removeErrorMessage(emailInput);
+        removeGeneralError();
+        
+        const existingSuccess = document.querySelector('.success-message');
+        if (existingSuccess) {
+            existingSuccess.remove();
+        }
+    });
+
+    passwordInput.addEventListener('input', function() {
+        removeGeneralError();
+        
+        const existingSuccess = document.querySelector('.success-message');
+        if (existingSuccess) {
+            existingSuccess.remove();
+        }
+        
+        validatePasswordOnInput();
+    });
+</script>
+
+</body>
+</html>
